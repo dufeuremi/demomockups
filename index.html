@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Campagne - Mockups</title>
+
+    <!-- Tailwind CSS (Utilitaire) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts: SORA (Charte graphique) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS issue de la charte -->
+    <style>
+        :root {
+            /* Colors */
+            --primary-color: #006EFF;
+            --primary-hover: #0056CC;
+            --primary-rgb: 0, 110, 255;
+            --dark-color: #19273A;
+            --white-color: #FFFFFF;
+            --light-gray: #F8F9FA;
+            --border-color: #E5E7EB;
+
+            /* Typography */
+            --font-family: 'Sora', sans-serif;
+
+            /* Spacing & Layout */
+            --border-radius-btn: 19px;
+            --border-radius-card: 32px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-card: 0 4px 18.6px rgba(0, 0, 0, 0.13);
+            --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--dark-color);
+            background-color: #fafbfd;
+            /* Fond charte */
+            overflow-x: hidden;
+        }
+
+        /* Background Pattern subtil (Simulé en CSS au lieu d'image) */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(circle at 1px 1px, rgba(0, 110, 255, 0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- BUTTONS (Charte) --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            font-family: var(--font-family);
+            font-weight: 600;
+            border-radius: var(--border-radius-btn);
+            transition: var(--transition);
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            border: 1px solid var(--dark-color);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background-color: var(--white-color);
+            color: var(--dark-color);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* --- INPUTS (Charte Style) --- */
+        .input-charte {
+            font-family: var(--font-family);
+            background: var(--white-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-btn);
+            padding: 0 24px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .input-charte:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.1);
+        }
+
+        /* --- CARDS (Glassmorphism Charte) --- */
+        .card-charte {
+            background-color: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(29, 39, 61, 0.1);
+            border-radius: var(--border-radius-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .card-charte:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(0, 110, 255, 0.3);
+        }
+
+        .card-selected {
+            border: 2px solid var(--primary-color);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* --- TAGS --- */
+        .tag-charte {
+            display: inline-flex;
+            padding: 6px 12px;
+            background: rgba(var(--primary-rgb), 0.08);
+            color: var(--primary-color);
+            border: 1px solid rgba(var(--primary-rgb), 0.25);
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Animations Helpers */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        /* Typography Override */
+        h1 {
+            letter-spacing: -0.02em;
+        }
+
+        @media (min-width: 768px) {
+            .md\:w-12 {
+                width: 8rem;
+                height: 8rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen relative">
+
+    <!-- Elements décoratifs background -->
+    <div class="fixed top-0 right-0 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-3xl -z-10 pointer-events-none">
+    </div>
+    <div
+        class="fixed bottom-0 left-0 w-[400px] h-[400px] bg-purple-500/5 rounded-full blur-3xl -z-10 pointer-events-none">
+    </div>
+
+    <!-- Conteneur Principal -->
+    <main id="app" class="flex-1 flex flex-col justify-center max-w-[1400px] mx-auto w-full px-6 py-12 relative z-10">
+        <!-- Le contenu sera injecté ici par JavaScript -->
+    </main>
+
+    <!-- Footer -->
+    <div class="absolute bottom-6 left-0 right-0 text-center text-xs text-slate-400 font-medium px-6">
+        MOCKUP TASKALYS © 2026
+    </div>
+
+    <!-- Logo Taskalys -->
+    <a href="https://taskalys.fr" target="_blank"
+        class="fixed bottom-6 right-6 transition-transform hover:scale-110 z-50">
+        <img src="assets/logo.svg" alt="Taskalys" class="w-10 h-10 md:w-12 md:h-12">
+    </a>
+
+    <!-- Local Assets (Base64) -->
+    <!-- <script src="assets.js"></script> -->
+    <script src="assets_extra.js"></script>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- DATA ---
+        const templates = [
+            // GARES
+            {
+                id: 101,
+                city: "Gares",
+                name: "Quai de départ",
+                tag: "Panneau Digital",
+                ratio: "9:16",
+                image: LOCAL_ASSETS["gare_panneau.webp"],
+                overlayStyle: "top: 20%; left: 30%; width: 40%; height: 50%; mix-blend-mode: multiply;"
+            },
+            {
+                id: 102,
+                city: "Gares",
+                name: "Grand Hall",
+                tag: "Affiche Suspendue",
+                ratio: "4:3",
+                image: LOCAL_ASSETS["gare_affiche.jpg"],
+                overlayStyle: "top: 25%; left: 25%; width: 50%; height: 40%; mix-blend-mode: multiply;"
+            },
+            {
+                id: 103,
+                city: "Gares",
+                name: "Parvis",
+                tag: "Billboard",
+                ratio: "4:3",
+                image: LOCAL_ASSETS["bilboard.jpg"],
+                overlayStyle: "top: 15%; left: 20%; width: 60%; height: 60%; mix-blend-mode: multiply;"
+            },
+
+            // BUS
+            {
+                id: 201,
+                city: "Bus",
+                name: "Flanc Gauche",
+                tag: "Bannière très large",
+                ratio: "4:1",
+                image: LOCAL_ASSETS["bus_gauche.jpg"],
+                overlayStyle: "top: 25%; left: 52%; width: 38%; height: 24%; transform: perspective(1000px) rotateY(-12deg) skewY(6deg); box-shadow: inset 0 0 20px rgba(0,0,0,0.2);"
+            },
+            {
+                id: 202,
+                city: "Bus",
+                name: "Arrière",
+                tag: "Quasi-carré",
+                ratio: "6:5",
+                image: LOCAL_ASSETS["bus_arrière.jpg"],
+                overlayStyle: "top: 20%; left: 30%; width: 40%; height: 40%; mix-blend-mode: multiply;"
+            },
+            {
+                id: 203,
+                city: "Bus",
+                name: "Flanc Droit",
+                tag: "Bannière large",
+                ratio: "2.8:1",
+                image: LOCAL_ASSETS["bus_droit.jpg"],
+                overlayStyle: "top: 30%; left: 10%; width: 60%; height: 30%; mix-blend-mode: multiply;"
+            },
+
+            // METRO
+            {
+                id: 301,
+                city: "Métro",
+                name: "Bilboard d'entrée de station",
+                tag: "Affiche 4x3",
+                ratio: "4:3",
+                image: LOCAL_ASSETS["metro_dehors.jpg"],
+                overlayStyle: "top: 19%; left: 26.5%; width: 46%; height: 63%; transform: perspective(1000px) rotateY(4deg); box-shadow: inset 0 0 50px rgba(0,0,0,0.3); mix-blend-mode: multiply;"
+            },
+            {
+                id: 302,
+                city: "Métro",
+                name: "Quai Station",
+                tag: "Sucette Decaux",
+                ratio: "16:9",
+                image: LOCAL_ASSETS["metro_quai.jpg"],
+                overlayStyle: "top: 20%; left: 30%; width: 40%; height: 50%; mix-blend-mode: multiply;"
+            },
+            {
+                id: 303,
+                city: "Métro",
+                name: "Panneau d'affichage",
+                tag: "Escalator",
+                ratio: "3:4",
+                image: LOCAL_ASSETS["escalator.jpg"],
+                overlayStyle: "top: 10%; left: 10%; width: 80%; height: 80%; mix-blend-mode: screen;"
+            }
+        ];
+
+        const templatesByCity = templates.reduce((acc, template) => {
+            if (!acc[template.city]) acc[template.city] = [];
+            acc[template.city].push(template);
+            return acc;
+        }, {});
+
+        // --- STATE ---
+        const state = {
+            step: 1,
+            totalSteps: 6,
+            mode: null, // 'simple' or 'integrated'
+            formData: {
+                url: '',
+                theme: '',
+                templateId: 101,
+                preselectedTemplateId: null
+            },
+            isLoading: false,
+            loadingMessage: '',
+            error: null,
+            depositResponse: null,
+            mockupResponse: null,
+            generatedImage: null
+        };
+
+        // --- FUNCTIONS ---
+
+        function updateState(key, value) {
+            state[key] = value;
+            renderApp();
+        }
+
+        function updateFormData(key, value) {
+            state.formData[key] = value;
+            const nextBtn = document.getElementById('nextBtn');
+            if (nextBtn) {
+                nextBtn.disabled = !canProceed();
+            }
+        }
+
+        function updateTemplate(id) {
+            if (state.step === 3) {
+                state.formData.preselectedTemplateId = id;
+            } else {
+                state.formData.templateId = id;
+            }
+            renderApp();
+        }
+
+        function setMode(mode) {
+            state.mode = mode;
+            renderApp();
+        }
+
+        function formatUrl(input) {
+            let url = input.trim().toLowerCase();
+            url = url.replace(/^https?:\/\//, '');
+            url = url.split('/')[0];
+            return `https://${url}`;
+        }
+
+        async function callDepositWebhook() {
+            state.isLoading = true;
+            state.loadingMessage = "Génération des visuels...";
+            state.error = null;
+            renderApp();
+
+            try {
+                const cleanUrl = formatUrl(state.formData.url);
+
+                if (state.mode === 'simple') {
+                    // Call /deposit (existing logic)
+                    const response = await fetch('https://host.taskalys.app/webhook/deposit', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            url: cleanUrl,
+                            theme: state.formData.theme,
+                            ratio: "1:1" // Default ratio for simple mode
+                        })
+                    });
+
+                    if (!response.ok) throw new Error("Erreur lors de l'envoi");
+
+                    // Handle binary image response
+                    const blob = await response.blob();
+                    const imageUrl = URL.createObjectURL(blob);
+
+                    state.depositResponse = imageUrl;
+                    state.step = 6; // Final step for simple mode
+                } else {
+                    // Call /deposit2 with template image
+                    const template = templates.find(t => t.id === state.formData.preselectedTemplateId);
+                    const templateResponse = await fetch(template.image);
+                    const templateBlob = await templateResponse.blob();
+                    const templateBase64 = await blobToBase64(templateBlob);
+                    const templateMime = templateBlob.type;
+
+                    const response = await fetch('https://host.taskalys.app/webhook/deposit2', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            url: cleanUrl,
+                            theme: state.formData.theme,
+                            templateImage: templateBase64,
+                            templateMime: templateMime,
+                            ratio: template.ratio // Send template ratio
+                        })
+                    });
+
+                    if (!response.ok) throw new Error("Erreur lors de l'envoi");
+
+                    // Handle binary image response
+                    const blob = await response.blob();
+                    const imageUrl = URL.createObjectURL(blob);
+
+                    state.depositResponse = imageUrl;
+                    state.step = 6; // Final step
+                }
+
+            } catch (err) {
+                console.error(err);
+                state.error = "Erreur de communication avec le serveur.";
+            } finally {
+                state.isLoading = false;
+                renderApp();
+            }
+        }
+
+        function blobToBase64(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        async function urlToBase64(url) {
+            const response = await fetch(url);
+            const blob = await response.blob();
+            return await blobToBase64(blob);
+        }
+
+        function resetApp() {
+            state.step = 1;
+            state.mode = null;
+            state.formData = { url: '', theme: '', templateId: 101, preselectedTemplateId: null };
+            state.isLoading = false;
+            state.error = null;
+            state.depositResponse = null;
+            state.mockupResponse = null;
+            state.generatedImage = null;
+            renderApp();
+        }
+
+        function canProceed() {
+            if (state.step === 1) return state.formData.url.length > 3;
+            if (state.step === 2) return state.mode !== null;
+            if (state.step === 3) return !!state.formData.preselectedTemplateId;
+            if (state.step === 4) return state.formData.theme.length > 2;
+            if (state.step === 6) return true;
+            return false;
+        }
+
+        async function nextStep() {
+            if (state.step < state.totalSteps) {
+                if (state.step === 2) {
+                    if (state.mode === 'simple') {
+                        state.step = 4; // Skip pre-selection
+                    } else {
+                        state.step = 3;
+                    }
+                    renderApp();
+                } else if (state.step === 3) {
+                    state.step = 4;
+                    renderApp();
+                } else if (state.step === 4) {
+                    state.step = 5;
+                    await callDepositWebhook();
+                } else {
+                    state.step++;
+                    renderApp();
+                }
+            }
+        }
+
+        function prevStep() {
+            if (state.step > 1) {
+                if (state.step === 4) {
+                    state.step = state.mode === 'simple' ? 2 : 3;
+                } else if (state.step === 5) {
+                    state.step = 4;
+                } else {
+                    state.step--;
+                }
+                state.error = null;
+                renderApp();
+            }
+        }
+
+        // --- RENDERERS ---
+
+        function renderHeader() {
+            if (state.step >= 6) return '';
+            return `
+<div class="tag-charte mb-6 animate-fade-in">
+    ÉTAPE 0${state.step} / 06
+</div>
+`;
+        }
+
+        function renderTitle() {
+            const titles = {
+                1: "Site Web source",
+                2: "Type d'affichage",
+                3: "Template",
+                4: "Sujet de la campagne",
+                5: "Analyse en cours...",
+                6: "Résultat Final"
+            };
+            const textSize = state.step === 6 ? 'text-4xl lg:text-5xl' : 'text-4xl md:text-6xl';
+
+            return `<h1 class="font-bold leading-[1.1] tracking-tight ${textSize} text-[#1D2B3D]">${titles[state.step]}</h1>
+`;
+        }
+
+        function renderDescription() {
+            const descs = {
+                1: "Entrez l'URL de votre site pour commencer.",
+                2: "Choisissez le type de rendu souhaité.",
+                3: "Sélectionnez un style.",
+                4: "Quel est l'objectif de cette campagne ?",
+                5: "Cela peut prendre jusqu'à 1 minute.",
+                6: "Votre visuel est prêt."
+            };
+            const marginClass = (state.step < 6 && state.step !== 5) ? 'mx-auto max-w-2xl' : ''; return `<p
+    class="text-lg text-[#1D2B3D]/80 font-medium leading-relaxed ${marginClass} delay-100">${descs[state.step]}
+    </p>`;
+        }
+
+        function renderInputArea() {
+            if (state.isLoading) {
+                return `
+    <div class="flex flex-col items-center justify-center py-12 animate-fade-in">
+        <div class="w-12 h-12 text-[#006EFF] mb-4">
+            <i data-lucide="loader-2" class="w-full h-full animate-spin"></i>
+        </div>
+        <h3 class="text-lg font-bold text-[#19273A] mb-2">${state.loadingMessage}</h3>
+    </div>
+    `;
+            }
+
+            let content = '';
+
+            // ÉTAPE 1: URL
+            if (state.step === 1) {
+                content = `
+    <div class="relative group w-full delay-200">
+        <input type="url" id="urlInput" placeholder="https://votre-site.com" value="${state.formData.url}"
+            oninput="updateFormData('url', this.value)" class="input-charte w-full h-16 text-xl text-center"
+            autofocus />
+        <div class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+            <i data-lucide="link" class="w-5 h-5"></i>
+        </div>
+    </div>
+    `;
+            }
+
+            // ÉTAPE 2: MODE SELECTION
+            if (state.step === 2) {
+                content = `
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto delay-200">
+        <button onclick="setMode('simple')" 
+            class="card-charte p-8 text-left hover:border-[#006EFF] group transition-all ${state.mode === 'simple' ? 'border-[#006EFF] ring-2 ring-[#006EFF]/20' : ''}">
+            <div class="w-12 h-12 rounded-full bg-blue-100 text-[#006EFF] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <i data-lucide="image" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-[#19273A] mb-2">Pub Simple</h3>
+            <p class="text-slate-500 text-sm">Générez uniquement le visuel publicitaire au format carré, idéal pour les réseaux sociaux.</p>
+        </button>
+
+        <button onclick="setMode('integrated')"
+            class="card-charte p-8 text-left hover:border-[#006EFF] group transition-all ${state.mode === 'integrated' ? 'border-[#006EFF] ring-2 ring-[#006EFF]/20' : ''}">
+            <div class="w-12 h-12 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <i data-lucide="layers" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-[#19273A] mb-2">Pub Intégrée</h3>
+            <p class="text-slate-500 text-sm">Générez la publicité et intégrez-la directement dans un environnement réaliste (Abribus, Métro...).</p>
+        </button>
+    </div>
+    `;
+            }
+
+            // ÉTAPE 3: PRE-SELECTION TEMPLATE (INTEGRATED ONLY)
+            if (state.step === 3) {
+                let cityBlocks = '';
+                for (const [city, cityTemplates] of Object.entries(templatesByCity)) {
+                    let cards = '';
+                    cityTemplates.forEach(t => {
+                        const isSelected = state.formData.preselectedTemplateId === t.id;
+                        const cardClass = isSelected ? 'card-selected' : 'hover:-translate-y-1';
+                        cards += `
+                        <button onclick="updateTemplate(${t.id})" class="card-charte group relative aspect-[4/3] w-full text-left p-0 ${cardClass}">
+                            <img src="${t.image}" alt="${t.name}" class="w-full h-full object-cover" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#19273A]/90 via-[#19273A]/20 to-transparent"></div>
+                            ${isSelected ? `<div class="absolute top-4 right-4 w-8 h-8 bg-[#006EFF] text-white rounded-full flex items-center justify-center shadow-lg animate-fade-in"><i data-lucide="check" class="w-5 h-5"></i></div>` : ''}
+                            <div class="absolute bottom-0 left-0 p-6 w-full">
+                                <p class="text-[10px] font-bold text-white/80 uppercase tracking-wider mb-1">${t.tag}</p>
+                                <h4 class="text-lg font-bold text-white leading-none">${t.name}</h4>
+                            </div>
+                        </button>`;
+                    });
+                    cityBlocks += `<div class="space-y-4 delay-100"><div class="flex items-center gap-2 pb-2"><i data-lucide="map-pin" class="w-4 h-4 text-[#006EFF]"></i><h3 class="text-sm font-bold uppercase tracking-wide text-[#19273A]">${city}</h3></div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">${cards}</div></div>`;
+                }
+                content = `<div class="w-full space-y-10 text-left">${cityBlocks}</div>`;
+            }
+
+            // ÉTAPE 4: THEME
+            if (state.step === 4) {
+                content = `
+    <div class="relative group w-full delay-200">
+        <input type="text" id="themeInput" placeholder="Ex: Campagne Black Friday" value="${state.formData.theme}"
+            oninput="updateFormData('theme', this.value)" class="input-charte w-full h-16 text-xl text-center"
+            autofocus />
+        <div class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+    </div>
+    `;
+            }
+
+            // ÉTAPE 6: RESULTAT FINAL
+            if (state.step === 6) {
+                content = `
+    <div class="w-full text-center delay-100">
+        <div class="inline-block w-full max-w-4xl">
+            ${state.depositResponse
+                        ? `<img src="${state.depositResponse}" alt="Generated Ad"
+                class="w-full h-auto rounded-2xl shadow-2xl" />`
+                        : '<p class="text-slate-500">Aucune image générée.</p>'
+                    }
+        </div>
+        <div class="flex justify-center gap-4 mt-8">
+            <button onclick="resetApp()" class="btn btn-secondary shadow-lg">
+                <i data-lucide="refresh-ccw" class="w-4 h-4 mr-2"></i> Recommencer
+            </button>
+            <button class="btn btn-primary shadow-lg">
+                <i data-lucide="download" class="w-4 h-4 mr-2"></i> Télécharger
+            </button>
+        </div>
+    </div>
+    `;
+            }
+
+            // NAVIGATION BUTTONS
+            const prevButton = state.step > 1 && !state.isLoading ? `
+    <button onclick="prevStep()" class="btn btn-secondary w-14 h-14 !p-0 rounded-full">
+        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+    </button>
+    ` : '';
+
+            let nextText = 'Continuer';
+            if (state.step === 5) nextText = 'Générer';
+
+            // Hide next button if step 6 (final step)
+            const showNext = state.step !== 6;
+
+            const nextButton = !state.isLoading && showNext ? `
+    <button id="nextBtn" onclick="nextStep()" ${!canProceed() ? 'disabled' : ''}
+        class="btn btn-primary min-w-[160px] gap-2">
+        <span>${nextText}</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+    </button>
+    ` : '';
+
+            content += `
+    <div
+        class="flex items-center gap-4 pt-8 ${state.step < 6 ? 'justify-center' : 'justify-end border-t border-gray-200 mt-12'} animate-fade-in delay-200">
+        ${prevButton}
+        ${nextButton}
+    </div>
+    ${state.error ? `<div class="text-red-500 mt-4 font-medium animate-fade-in">${state.error}</div>` : ''}
+    `;
+
+            const wrapperClass = (state.step < 6 && state.step !== 3) ? 'max-w-xl mx-auto' : 'mt-8';
+            const finalWrapperClass = state.step === 6 ? 'max-w-5xl mx-auto' : wrapperClass;
+            return `<div class="space-y-8 w-full ${finalWrapperClass}">
+        ${content}</div>`;
+        }
+
+        function renderApp() {
+            const app = document.getElementById('app');
+
+            const centerAreaClass = (state.step === 3) ? 'text-left' : 'text-center';
+            const titleWidthClass = (state.step === 3) ? 'max-w-2xl' : 'max-w-3xl mx-auto';
+
+            let html = `
+        <div
+            class="flex flex-col items-center max-w-5xl mx-auto">
+
+            <!-- Colonne Gauche / Centre -->
+            <div class="space-y-8 w-full ${centerAreaClass}">
+                <div class="space-y-4 ${titleWidthClass}">
+                    ${renderHeader()}
+                    ${renderTitle()}
+                    ${renderDescription()}
+                </div>
+                ${renderInputArea()}
+            </div>
+        </div>
+        `;
+
+            app.innerHTML = html;
+
+            // Initialiser les icônes
+            lucide.createIcons();
+
+            // Gestion du focus
+            const urlInput = document.getElementById('urlInput');
+            const themeInput = document.getElementById('themeInput');
+            if (urlInput && state.step === 1 && document.activeElement !== urlInput) urlInput.focus();
+            if (themeInput && state.step === 4 && document.activeElement !== themeInput) themeInput.focus();
+
+            // Set Favicon
+            if (LOCAL_ASSETS["favicon.ico"]) {
+                const link = document.createElement('link');
+                link.rel = 'icon';
+                link.href = LOCAL_ASSETS["favicon.ico"];
+                document.head.appendChild(link);
+            }
+        }
+
+        // --- INIT ---
+        renderApp();
+    </script>
+</body>
+
+</html>
